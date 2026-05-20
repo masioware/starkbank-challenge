@@ -1,0 +1,40 @@
+[project]
+name = "starkbank-challenge"
+version = "0.1.0"
+description = ""
+requires-python = ">=3.14"
+authors = [
+    {name = "masioware",email = "marcioedumartinez@gmail.com"}
+]
+readme = "README.md"
+dependencies = [
+    "fastapi[standard] (>=0.136.1,<0.137.0)",
+    "faker (>=37.0.0,<38.0.0)",
+    "loguru (>=0.7.0,<0.8.0)",
+    "pydantic-settings (>=2.0.0,<3.0.0)",
+    "starkbank (>=2.34.0,<3.0.0)",
+    "sqlmodel (>=0.0.38,<0.0.39)",
+    "asyncpg (>=0.31.0,<0.32.0)",
+    "alembic (>=1.18.4,<2.0.0)",
+    "redis (>=7.4.0,<8.0.0)",
+    "faststream[redis] (>=0.6.7,<0.7.0)",
+    "pytest (>=9.0.3,<10.0.0)"
+]
+
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+markers = [
+    "integration: mark test as integration test (requires running PostgreSQL service)",
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.0.3,<10.0.0)",
+    "pytest-asyncio (>=1.3.0,<2.0.0)"
+]
